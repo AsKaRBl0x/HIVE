@@ -3,6 +3,7 @@
 Prepared on 28 December 2026.
 
 - The copied source preview passed all 39 existing automated tests using `node --test test/*.test.cjs`.
+- The 29 December profile-handoff update passed all 50 automated tests. See `docs/PROFILE-HANDOFF.md` and the updated verification record for coverage and native-UI limitations.
 - The archive contains source, UI assets, policies, documentation, build scripts, and test source files.
 - Saved workspace files, credentials, generated test profiles, compiled executables, Electron runtime files, and personal author information are excluded.
 - A basic source scan found no matches for the known personal names, local Windows user paths, private-key headers, or common GitHub/OpenAI token prefixes checked. This is not a comprehensive security audit.

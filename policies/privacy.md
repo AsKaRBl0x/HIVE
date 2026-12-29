@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Version: 2026-12-28-draft-2
+Version: 2026-12-29-draft-3
 
 DRAFT FOR PRIVATE EVALUATION — LEGAL REVIEW REQUIRED BEFORE PUBLIC DISTRIBUTION. These drafts describe this build. They do not guarantee compliance, eliminate liability, or replace advice from a qualified lawyer. Before distribution, identify the operator and contact details, eligible users and jurisdictions, and review applicable consumer, privacy and AI laws.
 
@@ -8,12 +8,16 @@ DRAFT FOR PRIVATE EVALUATION — LEGAL REVIEW REQUIRED BEFORE PUBLIC DISTRIBUTIO
 This is a private local build, not a hosted HIVE account service. No operator contact, jurisdiction, legal basis or retention requirement is invented here. Before public distribution, the responsible operator must provide accurate identity/contact details, applicable privacy information and a process for requests. The descriptions below reflect the actual implementation, not a blanket claim of GDPR or other legal compliance.
 
 2. Data stored locally
+The optional "Link your stuff" flow copies a generic prompt for you to send to ChatGPT yourself. HIVE does not read other ChatGPT conversations or memories. You paste a JSON reply, preview and review it, then explicitly save a personal profile. This profile is stored locally, separately from agent memories, and included in workspace backups. You can edit the pasted JSON before saving, replace or remove the saved profile, or turn sharing off. Earlier requests, exports and backups are not erased by removing the profile.
+
 HIVE saves agent names, avatars, instructions, memory, team configurations, chats, missions, reports, attachments, settings, notifications, onboarding progress and policy-version acceptance timestamps in the current Windows user's HIVE data directory. Workspace content and migration/restore safety backups are plaintext JSON. Protect your Windows account and device. HIVE has no analytics, advertising, telemetry, automatic cloud sync or background model download.
 
 3. Credentials and identity
 If you sign in with ChatGPT, HIVE receives basic account identity such as email and account subject, an issued client registration, granted scopes, OAuth tokens and expiry data. Tokens are held outside renderer storage in a separate encrypted file using Electron safeStorage backed by Windows secure storage. A random host identifier is persisted for that installation. Credentials are excluded from workspace exports. ChatGPT sign-in does not grant HIVE access to your existing ChatGPT conversations, ChatGPT memories or Ember Dot. Multiple registrations are retained separately in the credential vault but share this Windows user's local workspace.
 
 4. Data sent to selected providers
+When personal-profile sharing is enabled, the reviewed profile is included as untrusted reference context for future requests from agents whose memory permission is enabled, across teams in this Windows user's workspace. It goes to whichever backend you select, including ChatGPT or Ollama. Copying the generic prompt, previewing a pasted profile and saving it do not make an AI request. ChatGPT's summary can be incomplete or wrong; only include information you want used in those future requests.
+
 ChatGPT requests send the selected agent's instructions and enabled memory, the recent conversation context or mission context, selected direct text attachments when permitted, and specialist outputs needed for review to OpenAI. Requests use store:false and streaming; this is not a promise that the provider has no operational or legally required retention. Provider terms and privacy practices apply. Ollama requests go only to a configured loopback HTTP address; the local model/service's own behavior is outside HIVE. Report text can contain information from supplied files. Agent permission switches restrict direct input inclusion; they are not an information-flow isolation system between collaborators in a shared mission.
 
 5. Dashboard sessions

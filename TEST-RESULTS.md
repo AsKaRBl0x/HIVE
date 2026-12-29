@@ -1,5 +1,13 @@
 # HIVE 2.0 verification
 
+## HIVE 2.1 profile handoff — 29 December 2026
+
+The updated source passed **50 automated tests**, including nine new profile tests and two chat-rendering regression tests. The new checks cover validation of JSON/code-fenced and Unicode replies, rejected malformed/oversized/unsupported data, read-only previews, explicit review before save, stale-preview invalidation, cancel/remove/toggle behavior, authenticated dashboard assets and operations, workspace backup/reload validation, preservation of existing memory/history, cross-team context, and per-agent memory permissions.
+
+The UI-control tests use event/element adapters and the dashboard tests use real loopback HTTP. They do not establish native browser rendering, clipboard access, or the behavior of ChatGPT when producing a summary. An isolated headless browser check could not establish a connection in this managed environment; no sandbox-disabled workaround was used. No live AI request, real personal profile, credential, or microphone input was used by the tests.
+
+The original verification record follows.
+
 28 December 2026. Node 24.21.0; Windows x64; Electron 45.4.1 runtime.
 
 The automated suite currently contains **39 tests**. The final execution record is included in `test-results.txt` alongside this file in the source delivery.

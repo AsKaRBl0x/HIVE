@@ -2,6 +2,7 @@ const {randomUUID}=require('node:crypto');
 const {Engine,initial}=require('./engine.cjs');
 const teams=require('./teams.cjs'),policies=require('./policies.cjs');
 const {localEndpoint}=require('./providers.cjs');
+const personalProfile=require('../ui/profile-data.js');
 const avatars=['spark','compass','code','palette','shield','users','game','briefcase','book','bolt','heart','star'];
 const colors=['violet','cyan','amber','rose','green','blue'];
 function text(value,max=100000){if(typeof value!=='string'||value.length>max)throw Error(`Expected text up to ${max} characters`);return value;}
@@ -28,6 +29,10 @@ class Controller{
   if(command==='notifications-read'){for(const n of s.notifications)n.read=true;this.save();return true;}
   if(command==='export-data')return this.report(input.kind,input.id);
   this.ensurePolicy();
+  if(command==='profile-preview')return personalProfile.parse(input);
+  if(command==='profile-save'){this.idle();if(input?.confirmed!==true||typeof input.enabled!=='boolean')throw Error('Review the profile and confirm saving it first.');const data=personalProfile.parse(input.text);s.personalProfile={data,enabled:input.enabled,updatedAt:new Date().toISOString()};this.save();return true;}
+  if(command==='profile-enabled'){this.idle();if(typeof input!=='boolean'||!s.personalProfile)throw Error('Save a profile before changing its sharing setting.');s.personalProfile.enabled=input;this.save();return true;}
+  if(command==='profile-clear'){this.idle();if(input?.confirmed!==true)throw Error('Confirm removing the saved profile first.');delete s.personalProfile;this.save();return true;}
   if(command==='settings'){this.idle();if(!['none','chatgpt','ollama'].includes(input.backend))throw Error('Unknown backend');s.settings={...s.settings,backend:input.backend,model:text(input.model,200),ollama:localEndpoint(text(input.ollama,200)),notifications:!!input.notifications};this.save();return true;}
   if(command==='chat'){
    const channel=text(input.channel,200),message=text(input.message);if(!message.trim())throw Error('Write a message');if(channel!=='team'&&!s.agents.some(a=>a.id===channel))throw Error('Unknown conversation');const speaker=input.speaker||s.leaderId;if(!s.agents.some(a=>a.id===speaker))throw Error('Unknown team speaker');if(s.agents.find(a=>a.id===(channel==='team'?speaker:channel)).permissions.chat===false)throw Error('Chat permission is disabled for this agent');if(this.engine.runs.has(channel))throw Error('This conversation already has a reply in progress');if(this.engine.runs.size>=6)throw Error('Too many active jobs');

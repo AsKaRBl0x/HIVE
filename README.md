@@ -12,6 +12,7 @@ HIVE is a Windows desktop app for people who want a customizable AI workspace. C
 - Rename assistants and edit their roles, instructions, memory, avatars, and spoken aliases.
 - Chat with one assistant or give a mission to a leader that coordinates specialist responses.
 - Select a supported ChatGPT connection or a separately installed local Ollama model.
+- Use **AI connection → Link your stuff** to copy a prompt for ChatGPT, paste its JSON reply, preview and save a personal profile. Future AI requests can use your reviewed preferences and context. [How it works](docs/PROFILE-HANDOFF.md).
 - Try optional local Windows voice commands, including "Hey, [assistant name]"; the microphone starts off.
 - Pair a browser with an optional dashboard on the same computer.
 - Attach text/code references and export conversations, reports, and workspace backups.
@@ -51,6 +52,8 @@ Run the app from a local disk. A reported launch from a Google Drive drive mount
 ## Your data
 
 Workspace history and settings stay in the Windows user's HIVE data folder. Chats, memory, attachments, and backup files are plaintext JSON. Credentials are stored separately through Windows-backed Electron secure storage and are excluded from workspace exports. Requests send the selected context to your chosen AI provider.
+
+A personal profile is shared across teams in this local workspace when you enable it, subject to each agent's memory permission. It is included in backups. You can turn sharing off, replace it, or remove it from AI connection. Removing it does not erase earlier provider requests or backups. The updated privacy draft requires renewed acceptance when upgrading from the initial preview.
 
 The browser dashboard is loopback-only and requires pairing. It is not a public website or a hosted account service. Teams share one Windows user's workspace; they are not separate security boundaries.
 

@@ -1,6 +1,6 @@
 # Terms of Service
 
-Version: 2026-12-28-draft-2
+Version: 2026-12-29-draft-3
 
 DRAFT FOR PRIVATE EVALUATION — LEGAL REVIEW REQUIRED BEFORE PUBLIC DISTRIBUTION. These drafts describe this build. They do not guarantee compliance, eliminate liability, or replace advice from a qualified lawyer. Before distribution, identify the operator and contact details, eligible users and jurisdictions, and review applicable consumer, privacy and AI laws.
 
