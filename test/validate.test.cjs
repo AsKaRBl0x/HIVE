@@ -1,0 +1,2 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');const {initial}=require('../src/engine.cjs');const {validate}=require('../src/validate.cjs');
+test('backups and saved state reject corrupt structures before replacing data',()=>{assert.equal(validate(initial()).agents.length,5);for(const mutate of [s=>s.agents.push({...s.agents[0]}),s=>s.agents[1].id='__proto__',s=>s.chats.team='bad',s=>s.settings.ollama='http://remote.invalid',s=>s.missions.push({id:'invalid',tasks:[],log:[]})]){const s=initial();mutate(s);assert.throws(()=>validate(s));}});
